@@ -1,0 +1,166 @@
+:root {
+  --cream: #f8f5ef;
+  --paper: #fffdf9;
+  --beige: #ebe4d8;
+  --pink: #f3d3d6;
+  --butter: #f6e7a8;
+  --blue: #c9dbec;
+  --lavender: #dcd3ee;
+  --espresso: #1f1a17;
+  --ink: #26211d;
+  --muted: #776a60;
+  --line: #e3dcd0;
+  --rust: #9a4033;
+  --radius: 22px;
+  --shadow: 0 18px 40px -18px rgba(60, 40, 30, 0.35);
+  --font-display: "Iowan Old Style", "Palatino", "Palatino Linotype", Georgia, serif;
+  --font-mono: "Courier New", Courier, ui-monospace, monospace;
+  --font-body: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* subtle film grain over everything */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 34px;
+  background: var(--ink);
+  color: #fbf7f0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, opacity 0.25s ease, background 0.25s ease;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn.rust {
+  background: var(--rust);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  border: 1.5px solid var(--line);
+}
+
+.btn.small {
+  padding: 11px 24px;
+  font-size: 0.98rem;
+}
+
+.chip {
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--rust);
+  color: #fbf7f0;
+  border-color: var(--rust);
+}
+
+/* small stamped labels */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+.textlink {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* one background per screen, colour fades between them */
+.bg-welcome,
+.bg-booth,
+.bg-print,
+.bg-decorate,
+.bg-save {
+  transition: background-color 600ms ease;
+}
+.bg-welcome { background-color: var(--pink); }
+.bg-booth { background-color: var(--espresso); }
+.bg-print { background-color: var(--cream); }
+.bg-decorate { background-color: #f3efe8; }
+.bg-save { background-color: #fbf9f5; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
